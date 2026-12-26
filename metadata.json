@@ -1,0 +1,6 @@
+{
+  "name": "Zephyrine",
+  "description": "Whimsical winter botanical couture storefront featuring an animated Zephyrine hero with gently swaying blossoms and cape dress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
