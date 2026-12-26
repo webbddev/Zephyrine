@@ -113,16 +113,16 @@ export function ZephyrineExperience() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f6] text-[#1f1f1f] dark:bg-[#111315] dark:text-[#f2f0ee]">
+    <div className="min-h-screen bg-[#f4f5f6] text-[#1f1f1f] dark:bg-[#221914] dark:text-[#f6ece1]">
       {/* Fixed 3-zone translucent frosted top navigation */}
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
           scrolled
-            ? 'bg-[#e9ecef]/85 backdrop-blur-md border-b border-[#d5dade]/80 dark:bg-[#14171b]/88 dark:border-white/10'
-            : 'bg-[#e5e8eb]/45 backdrop-blur-sm border-b border-white/25 dark:bg-[#111315]/52 dark:border-white/10'
+            ? 'bg-[#e9ecef]/85 backdrop-blur-md border-b border-[#d5dade]/80 dark:bg-[#261c15]/88 dark:border-[#e6c5a3]/14'
+            : 'bg-[#e5e8eb]/45 backdrop-blur-sm border-b border-white/25 dark:bg-[#221914]/56 dark:border-[#e6c5a3]/12'
         }`}
       >
-        <div className="mx-auto flex h-16 md:h-[78px] w-full max-w-[1440px] items-center justify-between gap-6 px-6 md:px-12">
+        <div className="mx-auto flex h-16 md:h-[78px] w-full max-w-[1440px] items-center justify-between gap-3 sm:gap-4 lg:gap-6 px-4 sm:px-6 lg:px-12">
           {/* Zone 1: Brand wordmark */}
           <a
             href="#top"
@@ -130,7 +130,7 @@ export function ZephyrineExperience() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-serif text-[clamp(1.65rem,2.4vw,2.2rem)] font-normal leading-none tracking-[-0.02em] text-[#1f1f1f] dark:text-[#f2f0ee] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] dark:focus-visible:outline-[#f2f0ee]"
+            className="font-serif text-[clamp(1.45rem,2.3vw,2.2rem)] font-normal leading-none tracking-[-0.02em] text-[#1f1f1f] dark:text-[#f6ece1] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] dark:focus-visible:outline-[#f0dec8]"
           >
             Zephyrine
           </a>
@@ -138,7 +138,7 @@ export function ZephyrineExperience() {
           {/* Zone 2: Clean single-line navigation links */}
           <nav
             aria-label={tNav('primaryAria')}
-            className="hidden md:flex items-center gap-8 lg:gap-10"
+            className="hidden md:flex items-center gap-5 lg:gap-10 min-w-0"
           >
             {navLinks.map((link) => (
               <a
@@ -148,7 +148,7 @@ export function ZephyrineExperience() {
                   e.preventDefault();
                   scrollToSection(link.href);
                 }}
-                className="relative text-[15px] font-normal tracking-[0.01em] text-[#1f1f1f] dark:text-[#f2f0ee] whitespace-nowrap shrink-0 transition-opacity hover:opacity-70 after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-[#1f1f1f] dark:after:bg-[#f2f0ee] after:transition-all after:duration-200 hover:after:w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] dark:focus-visible:outline-[#f2f0ee]"
+                className="relative text-sm lg:text-[15px] font-normal tracking-[0.01em] text-[#1f1f1f] dark:text-[#f6ece1] whitespace-nowrap shrink-0 transition-opacity hover:opacity-70 after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-[#1f1f1f] dark:after:bg-[#f0dec8] after:transition-all after:duration-200 hover:after:w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] dark:focus-visible:outline-[#f0dec8]"
               >
                 {link.label}
               </a>
@@ -156,8 +156,8 @@ export function ZephyrineExperience() {
           </nav>
 
           {/* Zone 3: Language switcher + Theme toggle + Cart action (+ mobile menu toggle) */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <div className="hidden sm:flex items-center gap-2">
+          <div className="flex items-center gap-2 lg:gap-3 shrink-0">
+            <div className="hidden sm:flex items-center gap-1.5 lg:gap-2">
               <LanguageSwitcher variant="header" />
               <ModeToggle variant="header" />
             </div>
@@ -170,12 +170,12 @@ export function ZephyrineExperience() {
                   ? tNav('openBagCount', { count: totalCount })
                   : tNav('openBag')
               }
-              className="inline-flex h-10 items-center gap-2 text-[15px] font-normal text-[#1f1f1f] dark:text-[#f2f0ee] whitespace-nowrap shrink-0 transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] dark:focus-visible:outline-[#f2f0ee] sm:min-w-[96px] sm:justify-start"
+              className="inline-flex h-10 items-center gap-1.5 lg:gap-2 text-sm lg:text-[15px] font-normal text-[#1f1f1f] dark:text-[#f6ece1] whitespace-nowrap shrink-0 transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] dark:focus-visible:outline-[#f0dec8] sm:min-w-[82px] lg:min-w-[96px] sm:justify-start"
             >
               <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.45} />
               <span>{tNav('cart')}</span>
               {totalCount > 0 && (
-                <span className="tabular-nums text-xs font-medium text-[#1f1f1f] dark:text-[#f2f0ee]">
+                <span className="tabular-nums text-xs font-medium text-[#1f1f1f] dark:text-[#f0dec8]">
                   ({totalCount})
                 </span>
               )}
@@ -185,7 +185,7 @@ export function ZephyrineExperience() {
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={tNav('openMenu')}
-              className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-full text-[#1f1f1f] dark:text-[#f2f0ee] transition-colors hover:bg-white/40 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f1f1f] dark:focus-visible:outline-[#f2f0ee]"
+              className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-full text-[#1f1f1f] dark:text-[#f6ece1] transition-colors hover:bg-white/40 dark:hover:bg-[#e6c5a3]/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f1f1f] dark:focus-visible:outline-[#f0dec8]"
             >
               <Menu className="h-5 w-5" strokeWidth={1.5} />
             </button>
@@ -201,17 +201,17 @@ export function ZephyrineExperience() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#e8ebee]/95 dark:bg-[#111315]/96 px-6 py-6 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#e8ebee]/95 dark:bg-[#221914]/96 px-6 py-6 backdrop-blur-xl md:hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="font-serif text-3xl font-normal tracking-[-0.02em] text-[#1f1f1f] dark:text-[#f2f0ee]">
+              <span className="font-serif text-3xl font-normal tracking-[-0.02em] text-[#1f1f1f] dark:text-[#f6ece1]">
                 Zephyrine
               </span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label={tNav('closeMenu')}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-[#1f1f1f] dark:text-[#f2f0ee] hover:bg-white/50 dark:hover:bg-white/10"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[#1f1f1f] dark:text-[#f6ece1] hover:bg-white/50 dark:hover:bg-[#e6c5a3]/12"
               >
                 <X className="h-6 w-6" strokeWidth={1.4} />
               </button>
@@ -229,7 +229,7 @@ export function ZephyrineExperience() {
                     e.preventDefault();
                     scrollToSection(link.href);
                   }}
-                  className="font-serif text-4xl font-normal text-[#1f1f1f] dark:text-[#f2f0ee]"
+                  className="font-serif text-4xl font-normal text-[#1f1f1f] dark:text-[#f6ece1]"
                 >
                   {link.label}
                 </motion.a>
@@ -239,7 +239,7 @@ export function ZephyrineExperience() {
             <div className="flex flex-col gap-5">
               <LanguageSwitcher variant="mobile" />
               <ModeToggle variant="mobile" />
-              <p className="text-xs text-[#575c61] dark:text-[#98a0a8]">
+              <p className="text-xs text-[#575c61] dark:text-[#bda690]">
                 {tHero('mobileTagline')}
               </p>
             </div>
@@ -260,17 +260,17 @@ export function ZephyrineExperience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-14 flex flex-col justify-between gap-4 border-b border-[#dde1e4] dark:border-white/10 pb-8 md:flex-row md:items-end"
+            className="mb-14 flex flex-col justify-between gap-4 border-b border-[#dde1e4] dark:border-[#e6c5a3]/14 pb-8 md:flex-row md:items-end"
           >
             <div>
-              <p className="text-xs font-medium tracking-[0.08em] text-[#666c71] dark:text-[#98a0a8]">
+              <p className="text-xs font-medium tracking-[0.08em] text-[#666c71] dark:text-[#d2b595]">
                 {tShop('eyebrow')}
               </p>
-              <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#1f1f1f] dark:text-[#f2f0ee]">
+              <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#1f1f1f] dark:text-[#faf2e8]">
                 {tShop('heading')}
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#575c61] dark:text-[#aeb4bc]">
+            <p className="max-w-md text-sm leading-relaxed text-[#575c61] dark:text-[#cbb6a1]">
               {tShop('intro')}
             </p>
           </motion.div>
@@ -299,7 +299,7 @@ export function ZephyrineExperience() {
                   }}
                   className="group flex flex-col"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#e7eaed] dark:bg-[#1c2025]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#e7eaed] dark:bg-[#32251c]">
                     <img
                       src={HERO_IMAGE_SRC}
                       alt={productName}
@@ -311,20 +311,20 @@ export function ZephyrineExperience() {
 
                   <div className="mt-5 flex flex-1 flex-col">
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className="text-xs text-[#666c71] dark:text-[#98a0a8]">
+                      <span className="text-xs text-[#666c71] dark:text-[#d2b595]">
                         {productCategory}
                         {productBadge ? ` · ${productBadge}` : ''}
                       </span>
-                      <span className="text-[15px] font-medium tabular-nums text-[#1f1f1f] dark:text-[#f2f0ee]">
+                      <span className="text-[15px] font-medium tabular-nums text-[#1f1f1f] dark:text-[#f6ece1]">
                         ${product.price}
                       </span>
                     </div>
 
-                    <h3 className="mt-1.5 font-serif text-xl font-medium text-[#1f1f1f] dark:text-[#f2f0ee]">
+                    <h3 className="mt-1.5 font-serif text-xl font-medium text-[#1f1f1f] dark:text-[#faf2e8]">
                       {productName}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-[#575c61] dark:text-[#aeb4bc]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#575c61] dark:text-[#cbb6a1]">
                       {productSummary}
                     </p>
 
@@ -345,8 +345,8 @@ export function ZephyrineExperience() {
                             }
                             className={`h-8 min-w-[40px] rounded-md px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                               active
-                                ? 'bg-[#1f1f1f] text-white dark:bg-[#f2f0ee] dark:text-[#141619]'
-                                : 'bg-[#e9ecef] text-[#3d4145] hover:bg-[#dce1e5] dark:bg-white/10 dark:text-[#cfd4d9] dark:hover:bg-white/16'
+                                ? 'bg-[#1f1f1f] text-white dark:bg-[#f0dec8] dark:text-[#221914]'
+                                : 'bg-[#e9ecef] text-[#3d4145] hover:bg-[#dce1e5] dark:bg-[#e6c5a3]/12 dark:text-[#e5d5c3] dark:hover:bg-[#e6c5a3]/20'
                             }`}
                           >
                             {label}
@@ -358,7 +358,7 @@ export function ZephyrineExperience() {
                     <button
                       type="button"
                       onClick={() => handleAddToCart(product)}
-                      className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#1f1f1f] text-sm font-medium text-[#1f1f1f] transition-colors duration-200 hover:bg-[#1f1f1f] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f1f1f] dark:border-[#f2f0ee]/75 dark:text-[#f2f0ee] dark:hover:bg-[#f2f0ee] dark:hover:text-[#141619] dark:focus-visible:outline-[#f2f0ee]"
+                      className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#1f1f1f] text-sm font-medium text-[#1f1f1f] transition-colors duration-200 hover:bg-[#1f1f1f] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f1f1f] dark:border-[#e6c5a3]/65 dark:text-[#f6ece1] dark:hover:bg-[#f0dec8] dark:hover:text-[#221914] dark:focus-visible:outline-[#f0dec8]"
                     >
                       {isAdded ? (
                         <>
@@ -379,7 +379,7 @@ export function ZephyrineExperience() {
         {/* Lookbook Band */}
         <section
           id="lookbook"
-          className="border-y border-[#e2e5e7] bg-[#edf0f2]/75 dark:border-white/10 dark:bg-[#171a1e]/85 py-24 md:py-28"
+          className="border-y border-[#e2e5e7] bg-[#edf0f2]/75 dark:border-[#e6c5a3]/14 dark:bg-[#2a1f18]/88 py-24 md:py-28"
         >
           <div className="mx-auto w-full max-w-[1280px] px-6 md:px-12">
             <motion.div
@@ -389,10 +389,10 @@ export function ZephyrineExperience() {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className="mb-14 max-w-xl"
             >
-              <p className="text-xs font-medium tracking-[0.08em] text-[#666c71] dark:text-[#98a0a8]">
+              <p className="text-xs font-medium tracking-[0.08em] text-[#666c71] dark:text-[#d2b595]">
                 {tLookbook('eyebrow')}
               </p>
-              <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#1f1f1f] dark:text-[#f2f0ee]">
+              <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#1f1f1f] dark:text-[#faf2e8]">
                 {tLookbook('heading')}
               </h2>
             </motion.div>
@@ -414,7 +414,7 @@ export function ZephyrineExperience() {
                     }}
                     className="flex flex-col"
                   >
-                    <div className="aspect-[16/11] w-full overflow-hidden rounded-xl bg-[#dce0e4] dark:bg-[#20242a]">
+                    <div className="aspect-[16/11] w-full overflow-hidden rounded-xl bg-[#dce0e4] dark:bg-[#38291f]">
                       <img
                         src={HERO_IMAGE_SRC}
                         alt={title}
@@ -424,10 +424,10 @@ export function ZephyrineExperience() {
                       />
                     </div>
                     <figcaption className="mt-5">
-                      <span className="text-xs tabular-nums text-[#666c71] dark:text-[#98a0a8]">
+                      <span className="text-xs tabular-nums text-[#666c71] dark:text-[#d2b595]">
                         {item.index}. {title}
                       </span>
-                      <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#4f5459] dark:text-[#aeb4bc]">
+                      <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#4f5459] dark:text-[#cbb6a1]">
                         {caption}
                       </p>
                     </figcaption>
@@ -448,7 +448,7 @@ export function ZephyrineExperience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#dfe3e7] dark:bg-[#1c2025]"
+            className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#dfe3e7] dark:bg-[#32251c]"
           >
             <img
               src={HERO_IMAGE_SRC}
@@ -466,38 +466,38 @@ export function ZephyrineExperience() {
             transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-lg"
           >
-            <p className="text-xs font-medium tracking-[0.08em] text-[#666c71] dark:text-[#98a0a8]">
+            <p className="text-xs font-medium tracking-[0.08em] text-[#666c71] dark:text-[#d2b595]">
               {tStory('eyebrow')}
             </p>
-            <h2 className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.02em] text-[#1f1f1f] dark:text-[#f2f0ee]">
+            <h2 className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.02em] text-[#1f1f1f] dark:text-[#faf2e8]">
               {tStory('heading')}
             </h2>
-            <p className="mt-5 text-[15px] leading-[1.7] text-[#4f5459] dark:text-[#aeb4bc]">
+            <p className="mt-5 text-[15px] leading-[1.7] text-[#4f5459] dark:text-[#cbb6a1]">
               {tStory('body')}
             </p>
 
-            <div className="mt-8 grid grid-cols-3 gap-6 border-t border-[#dde1e4] dark:border-white/10 pt-6">
+            <div className="mt-8 grid grid-cols-3 gap-6 border-t border-[#dde1e4] dark:border-[#e6c5a3]/14 pt-6">
               <div>
-                <p className="font-serif text-2xl tabular-nums text-[#1f1f1f] dark:text-[#f2f0ee]">
+                <p className="font-serif text-2xl tabular-nums text-[#1f1f1f] dark:text-[#faf2e8]">
                   {tStory('stats.layersValue')}
                 </p>
-                <p className="mt-1 text-xs text-[#666c71] dark:text-[#98a0a8]">
+                <p className="mt-1 text-xs text-[#666c71] dark:text-[#d2b595]">
                   {tStory('stats.layersLabel')}
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl tabular-nums text-[#1f1f1f] dark:text-[#f2f0ee]">
+                <p className="font-serif text-2xl tabular-nums text-[#1f1f1f] dark:text-[#faf2e8]">
                   {tStory('stats.silkValue')}
                 </p>
-                <p className="mt-1 text-xs text-[#666c71] dark:text-[#98a0a8]">
+                <p className="mt-1 text-xs text-[#666c71] dark:text-[#d2b595]">
                   {tStory('stats.silkLabel')}
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl tabular-nums text-[#1f1f1f] dark:text-[#f2f0ee]">
+                <p className="font-serif text-2xl tabular-nums text-[#1f1f1f] dark:text-[#faf2e8]">
                   {tStory('stats.batchValue')}
                 </p>
-                <p className="mt-1 text-xs text-[#666c71] dark:text-[#98a0a8]">
+                <p className="mt-1 text-xs text-[#666c71] dark:text-[#d2b595]">
                   {tStory('stats.batchLabel')}
                 </p>
               </div>
@@ -507,17 +507,17 @@ export function ZephyrineExperience() {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="border-t border-[#dde1e4] bg-[#eef0f2] dark:border-white/10 dark:bg-[#15181c]">
+      <footer className="border-t border-[#dde1e4] bg-[#eef0f2] dark:border-[#e6c5a3]/14 dark:bg-[#1e1611]">
         <div className="mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-10 px-6 py-16 md:flex-row md:items-end md:px-12">
           <div>
-            <p className="font-serif text-3xl font-normal tracking-[-0.02em] text-[#1f1f1f] dark:text-[#f2f0ee]">
+            <p className="font-serif text-3xl font-normal tracking-[-0.02em] text-[#1f1f1f] dark:text-[#faf2e8]">
               Zephyrine
             </p>
-            <p className="mt-2 max-w-xs text-sm text-[#5f656a] dark:text-[#a2a8b0]">
+            <p className="mt-2 max-w-xs text-sm text-[#5f656a] dark:text-[#cbb6a1]">
               {tFooter('newsletterLead')}
             </p>
             {subscribed ? (
-              <p className="mt-4 text-sm font-medium text-[#1f1f1f] dark:text-[#f2f0ee]">
+              <p className="mt-4 text-sm font-medium text-[#1f1f1f] dark:text-[#f0dec8]">
                 {tFooter('subscribed')}
               </p>
             ) : (
@@ -532,11 +532,11 @@ export function ZephyrineExperience() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={tFooter('emailPlaceholder')}
                   aria-label={tFooter('emailAria')}
-                  className="h-10 flex-1 rounded-full border border-[#cfd5da] bg-white px-4 text-sm text-[#1f1f1f] placeholder:text-[#868c91] focus:border-[#1f1f1f] focus:outline-none dark:border-white/15 dark:bg-[#1f2329] dark:text-[#f2f0ee] dark:placeholder:text-[#7c838c] dark:focus:border-[#f2f0ee]"
+                  className="h-10 flex-1 rounded-full border border-[#cfd5da] bg-white px-4 text-sm text-[#1f1f1f] placeholder:text-[#868c91] focus:border-[#1f1f1f] focus:outline-none dark:border-[#e6c5a3]/20 dark:bg-[#2c2018] dark:text-[#f6ece1] dark:placeholder:text-[#9c846f] dark:focus:border-[#f0dec8]"
                 />
                 <button
                   type="submit"
-                  className="h-10 rounded-full bg-[#1f1f1f] px-5 text-sm font-medium text-white transition-colors hover:bg-[#343638] dark:bg-[#f2f0ee] dark:text-[#141619] dark:hover:bg-white whitespace-nowrap shrink-0"
+                  className="h-10 rounded-full bg-[#1f1f1f] px-5 text-sm font-medium text-white transition-colors hover:bg-[#343638] dark:bg-[#f0dec8] dark:text-[#221914] dark:hover:bg-[#f7e9d8] whitespace-nowrap shrink-0"
                 >
                   {tFooter('join')}
                 </button>
@@ -545,7 +545,7 @@ export function ZephyrineExperience() {
           </div>
 
           <div className="flex flex-col items-start gap-4 md:items-end">
-            <div className="flex items-center gap-6 text-sm text-[#4f5459] dark:text-[#aeb4bc]">
+            <div className="flex items-center gap-6 text-sm text-[#4f5459] dark:text-[#cbb6a1]">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -554,13 +554,13 @@ export function ZephyrineExperience() {
                     e.preventDefault();
                     scrollToSection(link.href);
                   }}
-                  className="transition-colors hover:text-[#1f1f1f] dark:hover:text-[#f2f0ee] whitespace-nowrap shrink-0"
+                  className="transition-colors hover:text-[#1f1f1f] dark:hover:text-[#faf2e8] whitespace-nowrap shrink-0"
                 >
                   {link.label}
                 </a>
               ))}
             </div>
-            <p className="text-xs text-[#73797f] dark:text-[#838a93]">
+            <p className="text-xs text-[#73797f] dark:text-[#a89079]">
               {tFooter('copyright')}
             </p>
           </div>

@@ -78,7 +78,7 @@ export default async function LocaleLayout({
     >
       <body
         suppressHydrationWarning
-        className="bg-[#f4f5f6] text-[#1f1f1f] font-sans antialiased selection:bg-[#f2d0cb] selection:text-[#1f1f1f] dark:bg-[#111315] dark:text-[#f2f0ee] dark:selection:bg-[#5c3e3a] dark:selection:text-[#f7f5f3]"
+        className="bg-[#f4f5f6] text-[#1f1f1f] font-sans antialiased selection:bg-[#f2d0cb] selection:text-[#1f1f1f] dark:bg-[#221914] dark:text-[#f6ece1] dark:selection:bg-[#704d33] dark:selection:text-[#faf2e8]"
       >
         <ThemeProvider
           attribute="class"

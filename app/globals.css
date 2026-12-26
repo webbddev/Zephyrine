@@ -15,8 +15,8 @@ html {
 }
 
 html.dark {
-  background-color: #111315;
-  color: #f2f0ee;
+  background-color: #221914;
+  color: #f6ece1;
   color-scheme: dark;
 }
 
@@ -73,9 +73,9 @@ html.theme-transitioning [data-theme-icon] {
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #171a1e;
+  background: #1e1611;
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #363c44;
+  background: #5a4332;
 }

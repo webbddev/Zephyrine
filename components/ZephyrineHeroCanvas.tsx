@@ -483,7 +483,7 @@ export function ZephyrineHeroCanvas() {
   return (
     <div
       ref={outerRef}
-      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#cfd4d8] dark:bg-[#111315]"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#cfd4d8] dark:bg-[#221914]"
     >
       {fallbackActive ? (
         <img

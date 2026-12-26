@@ -52,7 +52,7 @@ export function ModeToggle({ variant = 'header' }: ModeToggleProps) {
 
     return (
       <div className="flex flex-col gap-3">
-        <span className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-[#575c61] dark:text-[#a6adb5]">
+        <span className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-[#575c61] dark:text-[#d2b595]">
           <Sun className="h-3.5 w-3.5 dark:hidden" strokeWidth={1.6} />
           <Moon className="hidden h-3.5 w-3.5 dark:block" strokeWidth={1.6} />
           {t('label')}
@@ -74,8 +74,8 @@ export function ModeToggle({ variant = 'header' }: ModeToggleProps) {
                 aria-pressed={active}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#1f1f1f] text-white dark:bg-[#f2f0ee] dark:text-[#141619]'
-                    : 'bg-white/60 text-[#3d4145] hover:bg-white dark:bg-white/10 dark:text-[#d5d8dc] dark:hover:bg-white/15'
+                    ? 'bg-[#1f1f1f] text-white dark:bg-[#f0dec8] dark:text-[#221914]'
+                    : 'bg-white/60 text-[#3d4145] hover:bg-white dark:bg-[#e6c5a3]/12 dark:text-[#e5d5c3] dark:hover:bg-[#e6c5a3]/20'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -94,7 +94,7 @@ export function ModeToggle({ variant = 'header' }: ModeToggleProps) {
       onClick={toggleTheme}
       aria-label={t('toggle')}
       title={t('toggle')}
-      className="relative inline-flex h-8 w-8 items-center justify-center rounded-full text-[#1f1f1f] transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f1f1f] dark:text-[#f2f0ee] dark:hover:bg-white/10 dark:focus-visible:outline-[#f2f0ee] shrink-0 cursor-pointer"
+      className="relative inline-flex h-8 w-8 items-center justify-center rounded-full text-[#1f1f1f] transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f1f1f] dark:text-[#f6ece1] dark:hover:bg-[#e6c5a3]/12 dark:focus-visible:outline-[#f0dec8] shrink-0 cursor-pointer"
     >
       <Sun
         data-theme-icon=""
