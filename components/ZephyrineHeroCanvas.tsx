@@ -15,16 +15,18 @@ const VERTEX_SHADER = `
   }
 `;
 
-// Unified single-image WebGL stem+bloom sway shader:
-// - Zero UV warping on the girl, cape dress, ruffles, yellow bow, face, hands, tights, or shoes.
+// Unified single-image WebGL stem+bloom + subtle dress drift shader:
+// - Zero UV warping on the girl's face, head, hair, arms, hands, dotted white tights, or shoes.
+// - Smooth, calm single-frequency horizontal breeze drift on the cape dress and yellow ribbon (no fabricRipple).
 // - Every flower + stem bends subtly together as ONE continuous piece from a fixed 0% stem anchor.
-// - No separate detached bloom PNG cutouts, no translate3d detachment, no gaps or seams.
 // - Exact 1:1 UV alignment inside the 16:9 cover-fit stage wrapper.
 const FRAGMENT_SHADER = `
   precision highp float;
 
   uniform sampler2D u_tex;
   uniform float u_time;
+  uniform vec2 u_pointer;
+  uniform float u_scroll;
   uniform float u_reducedMotion;
   varying vec2 v_uv;
 
@@ -76,12 +78,17 @@ const FRAGMENT_SHADER = `
 
     vec2 disp = vec2(0.0);
 
+    // Combined smoothed depth parallax vector (gentle pointer + hero scroll progress)
+    vec2 parallaxBase = u_pointer * vec2(0.0046, 0.0022) + vec2(0.0, u_scroll * 0.0052);
+
     // -----------------------------------------------------------------
-    // Subtle, cohesive stem + bloom cantilever sway
+    // Subtle, cohesive stem + bloom cantilever sway + tiered depth parallax
     // (0% displacement at each stem base, smooth curve up to the bloom)
+    // Depth planes: back poppy (0.32), far sides (0.38–0.44),
+    //               mid-right poppy (0.68), foreground hero blooms (0.92–1.00)
     // -----------------------------------------------------------------
 
-    // A) Far-left tall ranunculus + stem (base at u=0.181, v=0.71)
+    // A) Far-left tall ranunculus + stem — background-mid plane (depth 0.44)
     {
       float baseY = 0.71;
       float topY = 0.24;
@@ -92,10 +99,11 @@ const FRAGMENT_SHADER = `
         * smoothstep(baseY + 0.01, baseY - 0.06, uv.y)
         * smoothstep(0.12, 0.22, uv.y);
       float sway = sin(t * 0.78 + 0.25) * 0.0028;
-      disp.x += sway * bend * mask;
+      disp += (vec2(sway, 0.0) + parallaxBase * 0.44) * bend * mask;
     }
 
-    // B) Giant left-center peach poppy + back poppy + arching curved stem (base at u=0.330, v=0.73)
+    // B) Giant left-center peach poppy (foreground depth 1.00) + back poppy (far depth 0.32)
+    //    Sharing the arching curved stem anchored at u=0.330, v=0.73
     {
       float baseY = 0.73;
       float topY = 0.14;
@@ -110,10 +118,13 @@ const FRAGMENT_SHADER = `
       float mask = max(maskStem * smoothstep(baseY + 0.01, baseY - 0.06, uv.y), max(maskBigHead, maskBackHead));
       float sway = sin(t * 0.82 - 0.15) * 0.0030;
       float factor = max(bend, max(maskBigHead, maskBackHead) * 0.96);
-      disp.x += sway * factor * mask;
+      // Smoothly blend depth weight from back poppy (0.32) up to foreground hero poppy (1.00)
+      float backOnly = clamp(maskBackHead - maskBigHead, 0.0, 1.0);
+      float depthWeight = mix(1.00, 0.32, backOnly);
+      disp += (vec2(sway, 0.0) + parallaxBase * depthWeight) * factor * mask;
     }
 
-    // C) Giant top-right rose + stem (base behind bush around u=0.688, v=0.64)
+    // C) Giant top-right rose + stem — foreground plane (depth 0.92)
     {
       float baseY = 0.64;
       float topY = 0.14;
@@ -126,10 +137,10 @@ const FRAGMENT_SHADER = `
       float mask = max(maskStem, maskHead);
       float sway = sin(t * 0.76 - 0.78) * 0.0029;
       float factor = max(bend, maskHead * 0.96);
-      disp.x += sway * factor * mask;
+      disp += (vec2(sway, 0.0) + parallaxBase * 0.92) * factor * mask;
     }
 
-    // D) Mid-right giant peach poppy + full curved stem (base at u=0.686, v=0.74)
+    // D) Mid-right giant peach poppy + full curved stem — midground plane (depth 0.68)
     {
       float baseY = 0.74;
       float topY = 0.34;
@@ -142,10 +153,10 @@ const FRAGMENT_SHADER = `
       float mask = max(maskStem, maskHead);
       float sway = sin(t * 0.84 - 1.12) * 0.0026;
       float factor = max(bend, maskHead * 0.94);
-      disp.x += sway * factor * mask;
+      disp += (vec2(sway, 0.0) + parallaxBase * 0.68) * factor * mask;
     }
 
-    // E) Far-right tall ranunculus + stem (base at u=0.790, v=0.71)
+    // E) Far-right tall ranunculus + stem — background plane (depth 0.38)
     {
       float baseY = 0.71;
       float topY = 0.25;
@@ -157,12 +168,40 @@ const FRAGMENT_SHADER = `
         * smoothstep(baseY + 0.01, baseY - 0.06, uv.y)
         * smoothstep(0.14, 0.24, uv.y);
       float sway = sin(t * 0.80 - 1.50) * 0.0027;
-      disp.x += sway * bend * mask;
+      disp += (vec2(sway, 0.0) + parallaxBase * 0.38) * bend * mask;
     }
 
-    // Lock snow floor AND entire girl (dress, ruffles, bow, face, hands, tights, shoes) to 0 displacement
+    // Apply stem+bloom displacement, protecting snow floor and entire girl silhouette
     float staticMask = snowGroundCutoff * (1.0 - girlStaticShield);
-    vec2 finalUV = clamp(uv - disp * motionScale * staticMask, 0.001, 0.999);
+    vec2 finalDisp = disp * staticMask;
+
+    // -----------------------------------------------------------------
+    // 2. GENTLE, COHESIVE CAPE DRESS & YELLOW RIBBON DRIFT
+    //    Single smooth low-frequency horizontal sway (no fabricRipple),
+    //    anchored near shoulders/collar and tapering cleanly to 0 above tights.
+    // -----------------------------------------------------------------
+    float dressTop = 0.405;
+    float dressHem = 0.706;
+    float dressV = clamp((uv.y - dressTop) / (dressHem - dressTop), 0.0, 1.0);
+    // Smooth ramp from shoulder anchor down toward hem, then clean taper to 0 before v = 0.728
+    float legCutoff = 1.0 - smoothstep(0.692, 0.726, uv.y);
+    float centerTightsGuard = (1.0 - smoothstep(0.038, 0.066, abs(uv.x - 0.506))) * smoothstep(0.684, 0.718, uv.y);
+
+    float centerDressX = mix(0.508, 0.504, dressV);
+    float halfWidthDress = mix(0.056, 0.124, dressV);
+    float dressHorizMask = 1.0 - smoothstep(halfWidthDress * 0.76, halfWidthDress * 1.05, abs(uv.x - centerDressX));
+    float dressVertRamp = smoothstep(0.0, 0.24, dressV) * dressV;
+
+    float dressMask = dressHorizMask * dressVertRamp * legCutoff;
+    dressMask *= (1.0 - faceShield) * (1.0 - handsAndArmsShield) * (1.0 - centerTightsGuard);
+
+    // Calm cohesive breeze rhythm matching the flowers' sway (~0.80 rad/s)
+    float dressShiftX = sin(t * 0.80 - 0.45) * 0.0038;
+    finalDisp.x += dressShiftX * dressMask;
+
+    // Strict hard lock over dotted white tights, knees, shoes, face, and hands
+    float girlHardLock = (1.0 - faceShield) * (1.0 - handsAndArmsShield) * (1.0 - centerTightsGuard);
+    vec2 finalUV = clamp(uv - finalDisp * motionScale * girlHardLock, 0.001, 0.999);
     gl_FragColor = vec4(texture2D(u_tex, finalUV).rgb, 1.0);
   }
 `;
@@ -261,8 +300,12 @@ export function ZephyrineHeroCanvas() {
     gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
     const timeLoc = gl.getUniformLocation(program, 'u_time');
+    const pointerLoc = gl.getUniformLocation(program, 'u_pointer');
+    const scrollLoc = gl.getUniformLocation(program, 'u_scroll');
     const reducedLoc = gl.getUniformLocation(program, 'u_reducedMotion');
     gl.uniform1f(reducedLoc, prefersReduced ? 1.0 : 0.0);
+    gl.uniform2f(pointerLoc, 0, 0);
+    gl.uniform1f(scrollLoc, 0);
 
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -285,14 +328,14 @@ export function ZephyrineHeroCanvas() {
     img.onerror = () => setFallbackActive(true);
 
     const snowCtx = snowCanvas.getContext('2d');
-    const flakes: Snowflake[] = Array.from({ length: 58 }, () => ({
+    const flakes: Snowflake[] = Array.from({ length: 100 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 0.9 + Math.random() * 2.4,
-      vy: 0.00018 + Math.random() * 0.00042,
-      vxOffset: (Math.random() - 0.5) * 0.00016,
+      r: 0.9 + Math.random() * 2.3,
+      vy: 0.00018 + Math.random() * 0.00040,
+      vxOffset: (Math.random() - 0.5) * 0.00015,
       phase: Math.random() * Math.PI * 2,
-      opacity: 0.25 + Math.random() * 0.52,
+      opacity: 0.22 + Math.random() * 0.50,
     }));
 
     // Exact 16:9 stage cover-fit alignment
@@ -329,15 +372,56 @@ export function ZephyrineHeroCanvas() {
     resize();
     window.addEventListener('resize', resize);
 
+    // Smoothed pointer and scroll parallax targets (disabled under prefers-reduced-motion)
+    let targetPX = 0;
+    let targetPY = 0;
+    let smoothPX = 0;
+    let smoothPY = 0;
+    let targetScroll = 0;
+    let smoothScroll = 0;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (prefersReduced) return;
+      const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+      const ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+      targetPX = Math.max(-1, Math.min(1, nx));
+      targetPY = Math.max(-1, Math.min(1, ny));
+    };
+
+    const handlePointerLeave = () => {
+      targetPX = 0;
+      targetPY = 0;
+    };
+
+    const handleScroll = () => {
+      if (prefersReduced) return;
+      const scrollHost = outer.closest('[data-hero-scroll]') ?? outer;
+      const rect = scrollHost.getBoundingClientRect();
+      const scrollable = Math.max(rect.height - window.innerHeight, 1);
+      const progress = -rect.top / scrollable;
+      targetScroll = Math.max(0, Math.min(1, progress));
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.addEventListener('pointerleave', handlePointerLeave);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
     let rafId = 0;
     const startTime = performance.now();
 
     const render = (now: number) => {
       const elapsed = (now - startTime) * 0.001;
 
+      smoothPX += (targetPX - smoothPX) * 0.055;
+      smoothPY += (targetPY - smoothPY) * 0.055;
+      smoothScroll += (targetScroll - smoothScroll) * 0.07;
+
       if (textureReady) {
         gl.useProgram(program);
         gl.uniform1f(timeLoc, elapsed);
+        gl.uniform2f(pointerLoc, smoothPX, smoothPY);
+        gl.uniform1f(scrollLoc, smoothScroll);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
@@ -347,7 +431,7 @@ export function ZephyrineHeroCanvas() {
         const ch = rect.height;
         snowCtx.clearRect(0, 0, cw, ch);
 
-        const wind = Math.sin(elapsed * 0.88 - 0.15) * 0.00028;
+        const wind = Math.sin(elapsed * 0.80 - 0.25) * 0.00028;
 
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
@@ -361,8 +445,10 @@ export function ZephyrineHeroCanvas() {
           if (f.x > 1.04) f.x = -0.04;
           if (f.x < -0.04) f.x = 1.04;
 
-          const px = f.x * cw;
-          const py = f.y * ch;
+          // Subtle flake-size depth parallax so larger foreground flakes drift slightly more
+          const flakeDepth = 0.35 + (f.r / 3.2) * 0.85;
+          const px = (f.x + smoothPX * 0.010 * flakeDepth) * cw;
+          const py = (f.y + smoothPY * 0.006 * flakeDepth - smoothScroll * 0.025 * flakeDepth) * ch;
           const grad = snowCtx.createRadialGradient(px, py, 0, px, py, f.r * 1.4);
           grad.addColorStop(0, `rgba(255, 255, 255, ${f.opacity})`);
           grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
@@ -381,6 +467,9 @@ export function ZephyrineHeroCanvas() {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('pointerleave', handlePointerLeave);
+      window.removeEventListener('scroll', handleScroll);
       gl.deleteTexture(texture);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);

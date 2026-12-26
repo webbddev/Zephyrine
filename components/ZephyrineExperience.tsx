@@ -9,7 +9,7 @@ import {
   PRODUCTS,
   type ProductItem,
 } from '@/lib/catalog';
-import { ZephyrineHeroCanvas } from '@/components/ZephyrineHeroCanvas';
+import { ZephyrineParallaxHero } from '@/components/ZephyrineParallaxHero';
 import { CartDrawer, type CartEntry } from '@/components/CartDrawer';
 
 const NAV_LINKS = [
@@ -222,35 +222,7 @@ export function ZephyrineExperience() {
       </AnimatePresence>
 
       <main id="top">
-        {/* Full-bleed animated Zephyrine hero matching the reference composition */}
-        <section
-          aria-label="Zephyrine Winter Garden Hero"
-          className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#cfd4d8]"
-        >
-          <h1 className="sr-only">
-            Zephyrine — Winter Garden Couture with gently swaying blossoms and blush tulle cape dress
-          </h1>
-
-          <ZephyrineHeroCanvas />
-
-          {/* Subtle frosted feather right below header line for seamless mist continuity */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[14%] bg-gradient-to-b from-[#e4e7ea]/35 via-[#e4e7ea]/10 to-transparent"
-          />
-
-          {/* Bottom-left frosted blush pill CTA matching reference placement */}
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            onClick={() => scrollToSection('#shop')}
-            className="absolute bottom-7 left-6 z-20 inline-flex h-11 min-w-[144px] items-center justify-center rounded-full border border-white/80 bg-[#f2e8e5]/88 px-8 text-[15px] font-normal tracking-[0.01em] text-[#1f1f1f] shadow-[0_6px_22px_rgba(31,31,31,0.08)] backdrop-blur-md transition-all duration-200 hover:scale-[1.03] hover:bg-[#f7f0ee] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] md:bottom-11 md:left-14 md:min-w-[158px]"
-          >
-            Discover
-          </motion.button>
-        </section>
+        <ZephyrineParallaxHero onNavigate={scrollToSection} />
 
         {/* Shop Section — Featured Winter Garden Edit */}
         <section
