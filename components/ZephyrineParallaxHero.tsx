@@ -8,6 +8,7 @@ import {
   useScroll,
   useTransform,
 } from 'motion/react';
+import { useTranslations } from 'next-intl';
 import { ArrowDown } from 'lucide-react';
 import { ZephyrineHeroCanvas } from '@/components/ZephyrineHeroCanvas';
 
@@ -18,6 +19,7 @@ interface ZephyrineParallaxHeroProps {
 export function ZephyrineParallaxHero({
   onNavigate,
 }: ZephyrineParallaxHeroProps) {
+  const t = useTranslations('hero');
   const wrapperRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
   const [revealInteractive, setRevealInteractive] = useState(false);
@@ -69,23 +71,21 @@ export function ZephyrineParallaxHero({
   if (prefersReduced) {
     return (
       <section
-        aria-label="Zephyrine Winter Garden Hero"
-        className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#cfd4d8]"
+        aria-label={t('sectionAria')}
+        className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#cfd4d8] dark:bg-[#111315]"
       >
-        <h1 className="sr-only">
-          Zephyrine — Winter Garden Couture with gently swaying blossoms and blush tulle cape dress
-        </h1>
+        <h1 className="sr-only">{t('srTitle')}</h1>
         <ZephyrineHeroCanvas />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[14%] bg-gradient-to-b from-[#e4e7ea]/35 via-[#e4e7ea]/10 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[14%] bg-gradient-to-b from-[#e4e7ea]/35 via-[#e4e7ea]/10 to-transparent dark:from-[#111315]/55 dark:via-[#111315]/20"
         />
         <button
           type="button"
           onClick={() => onNavigate('#shop')}
-          className="absolute bottom-7 left-6 z-20 inline-flex h-11 min-w-[144px] items-center justify-center rounded-full border border-white/80 bg-[#f2e8e5]/90 px-8 text-[15px] font-normal tracking-[0.01em] text-[#1f1f1f] shadow-[0_6px_22px_rgba(31,31,31,0.08)] backdrop-blur-md md:bottom-11 md:left-14 md:min-w-[158px]"
+          className="absolute bottom-7 left-6 z-20 inline-flex h-11 min-w-[144px] items-center justify-center rounded-full border border-white/80 bg-[#f2e8e5]/90 px-8 text-[15px] font-normal tracking-[0.01em] text-[#1f1f1f] shadow-[0_6px_22px_rgba(31,31,31,0.08)] backdrop-blur-md dark:border-white/20 dark:bg-[#191c20]/85 dark:text-[#f2f0ee] md:bottom-11 md:left-14 md:min-w-[158px]"
         >
-          Discover
+          {t('discover')}
         </button>
       </section>
     );
@@ -95,15 +95,13 @@ export function ZephyrineParallaxHero({
     <section
       ref={wrapperRef}
       data-hero-scroll=""
-      aria-label="Zephyrine Winter Garden Hero"
-      className="relative h-[280svh] w-full bg-[#cfd4d8]"
+      aria-label={t('sectionAria')}
+      className="relative h-[280svh] w-full bg-[#cfd4d8] dark:bg-[#111315]"
     >
-      <h1 className="sr-only">
-        Zephyrine — Winter Garden Couture with gently swaying blossoms and blush tulle cape dress
-      </h1>
+      <h1 className="sr-only">{t('srTitle')}</h1>
 
-      {/* Pinned sticky viewport stage (Bali-inspired 3-layer scroll-scrubbed parallax) */}
-      <div className="sticky top-0 h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#cfd4d8]">
+      {/* Pinned sticky viewport stage (3-layer scroll-scrubbed parallax) */}
+      <div className="sticky top-0 h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#cfd4d8] dark:bg-[#111315]">
         {/* Layer 1: Live animated WebGL garden + girl scene moving upward with gentle zoom */}
         <motion.div
           style={{ y: sceneY, scale: sceneScale }}
@@ -115,7 +113,7 @@ export function ZephyrineParallaxHero({
         {/* Top atmospheric mist feather beneath frosted header */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[15%] bg-gradient-to-b from-[#e4e7ea]/42 via-[#e4e7ea]/12 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[15%] bg-gradient-to-b from-[#e4e7ea]/42 via-[#e4e7ea]/12 to-transparent dark:from-[#111315]/60 dark:via-[#111315]/22"
         />
 
         {/* Layer 2: Massive editorial display title gliding downward and dissolving on scroll */}
@@ -124,7 +122,7 @@ export function ZephyrineParallaxHero({
           style={{ y: titleY, opacity: titleOpacity, scale: titleScale }}
           className="pointer-events-none absolute inset-x-0 top-[14%] z-10 flex justify-center px-4 md:top-[12%] will-change-transform"
         >
-          <span className="select-none text-center font-serif text-[clamp(3.2rem,12.5vw,11rem)] font-normal leading-none tracking-[0.06em] text-white/95 drop-shadow-[0_12px_36px_rgba(31,31,31,0.18)]">
+          <span className="select-none text-center font-didone text-[clamp(3.2rem,12.5vw,11rem)] font-normal leading-none tracking-[0.06em] text-white/95 drop-shadow-[0_12px_36px_rgba(31,31,31,0.18)] dark:drop-shadow-[0_14px_42px_rgba(0,0,0,0.45)]">
             Zephyrine
           </span>
         </motion.div>
@@ -133,7 +131,7 @@ export function ZephyrineParallaxHero({
         <motion.div
           aria-hidden="true"
           style={{ y: frostY, opacity: frostOpacity }}
-          className="pointer-events-none absolute inset-[-8%] z-20 bg-gradient-to-b from-[#eef1f3]/75 via-[#f4f1f0]/72 to-[#f4f5f6]/95 backdrop-blur-[2px] will-change-transform"
+          className="pointer-events-none absolute inset-[-8%] z-20 bg-gradient-to-b from-[#eef1f3]/75 via-[#f4f1f0]/72 to-[#f4f5f6]/95 backdrop-blur-[2px] dark:from-[#14171b]/78 dark:via-[#171a1f]/78 dark:to-[#111315]/96 will-change-transform"
         />
 
         {/* Arrival Controls: bottom-left frosted blush pill + quiet scroll prompt */}
@@ -141,9 +139,9 @@ export function ZephyrineParallaxHero({
           type="button"
           style={{ opacity: arrivalChromeOpacity, y: arrivalChromeY }}
           onClick={() => onNavigate('#shop')}
-          className="absolute bottom-7 left-6 z-30 inline-flex h-11 min-w-[144px] items-center justify-center rounded-full border border-white/80 bg-[#f2e8e5]/88 px-8 text-[15px] font-normal tracking-[0.01em] text-[#1f1f1f] shadow-[0_6px_22px_rgba(31,31,31,0.08)] backdrop-blur-md transition-colors duration-200 hover:bg-[#f7f0ee] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] md:bottom-11 md:left-14 md:min-w-[158px]"
+          className="absolute bottom-7 left-6 z-30 inline-flex h-11 min-w-[144px] items-center justify-center rounded-full border border-white/80 bg-[#f2e8e5]/88 px-8 text-[15px] font-normal tracking-[0.01em] text-[#1f1f1f] shadow-[0_6px_22px_rgba(31,31,31,0.08)] backdrop-blur-md transition-colors duration-200 hover:bg-[#f7f0ee] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f] dark:border-white/22 dark:bg-[#191c20]/82 dark:text-[#f2f0ee] dark:hover:bg-[#23272d] dark:focus-visible:outline-[#f2f0ee] md:bottom-11 md:left-14 md:min-w-[158px]"
         >
-          Discover
+          {t('discover')}
         </motion.button>
 
         <motion.button
@@ -152,10 +150,10 @@ export function ZephyrineParallaxHero({
           onClick={() =>
             window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'smooth' })
           }
-          aria-label="Scroll to reveal hero story"
-          className="absolute bottom-8 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] text-[#1f1f1f]/75 transition-opacity hover:text-[#1f1f1f] md:inline-flex"
+          aria-label={t('scrollAria')}
+          className="absolute bottom-8 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] text-[#1f1f1f]/75 transition-opacity hover:text-[#1f1f1f] dark:text-[#f2f0ee]/80 dark:hover:text-white md:inline-flex"
         >
-          <span>Scroll</span>
+          <span>{t('scroll')}</span>
           <ArrowDown className="h-3.5 w-3.5 animate-bounce" strokeWidth={1.6} />
         </motion.button>
 
@@ -166,32 +164,31 @@ export function ZephyrineParallaxHero({
             y: revealY,
             pointerEvents: revealInteractive ? 'auto' : 'none',
           }}
-          className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.62)_0%,rgba(255,255,255,0.28)_44%,rgba(255,255,255,0)_74%)] px-6 text-center will-change-transform md:px-12"
+          className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.62)_0%,rgba(255,255,255,0.28)_44%,rgba(255,255,255,0)_74%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(17,19,21,0.72)_0%,rgba(17,19,21,0.36)_46%,rgba(17,19,21,0)_76%)] px-6 text-center will-change-transform md:px-12"
         >
-          <p className="text-xs font-medium tracking-[0.2em] text-[#2f3337] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)] sm:text-sm md:text-base lg:text-lg">
-            Winter Collection
+          <p className="text-xs font-medium tracking-[0.2em] text-[#2f3337] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)] dark:text-[#d6dbe0] dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-sm md:text-base lg:text-lg">
+            {t('eyebrow')}
           </p>
-          <h2 className="mt-3 max-w-4xl text-balance font-didone text-[clamp(2.65rem,7.4vw,6.9rem)] font-normal leading-[1.02] tracking-[0.03em] text-[#141414] drop-shadow-[0_4px_24px_rgba(255,255,255,0.85)] md:mt-4 lg:max-w-5xl">
-            Winter Garden Couture
+          <h2 className="mt-3 max-w-4xl text-balance font-didone text-[clamp(2.5rem,7.2vw,6.75rem)] font-normal leading-[1.02] tracking-[0.03em] text-[#141414] drop-shadow-[0_4px_24px_rgba(255,255,255,0.85)] dark:text-[#f5f3f0] dark:drop-shadow-[0_8px_28px_rgba(0,0,0,0.55)] md:mt-4 lg:max-w-5xl">
+            {t('headline')}
           </h2>
-          <p className="mt-5 max-w-xl text-balance text-[15px] font-normal leading-relaxed text-[#2b2f33] drop-shadow-[0_2px_12px_rgba(255,255,255,0.85)] sm:text-base md:mt-6 md:text-lg lg:max-w-2xl lg:text-[21px]">
-            Blush velvet, pleated silk tulle, and pale butter organza crafted
-            to drift softly through quiet winter air.
+          <p className="mt-5 max-w-xl text-balance text-[15px] font-normal leading-relaxed text-[#2b2f33] drop-shadow-[0_2px_12px_rgba(255,255,255,0.85)] dark:text-[#d5d9de] dark:drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)] sm:text-base md:mt-6 md:text-lg lg:max-w-2xl lg:text-[21px]">
+            {t('description')}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 md:mt-10 md:gap-4">
             <button
               type="button"
               onClick={() => onNavigate('#shop')}
-              className="inline-flex h-11 items-center justify-center rounded-full bg-[#141414] px-8 text-sm font-medium text-white shadow-[0_10px_30px_rgba(20,20,20,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2c2e30] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] sm:h-12 md:h-14 md:px-10 md:text-base lg:text-[17px]"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-[#141414] px-8 text-sm font-medium text-white shadow-[0_10px_30px_rgba(20,20,20,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2c2e30] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] dark:bg-[#f2f0ee] dark:text-[#141619] dark:hover:bg-white dark:focus-visible:outline-[#f2f0ee] sm:h-12 md:h-14 md:px-10 md:text-base lg:text-[17px]"
             >
-              Explore Collection
+              {t('exploreCollection')}
             </button>
             <button
               type="button"
               onClick={() => onNavigate('#lookbook')}
-              className="inline-flex h-11 items-center justify-center rounded-full border border-[#1f1f1f]/55 bg-white/88 px-8 text-sm font-medium text-[#141414] shadow-[0_8px_24px_rgba(20,20,20,0.08)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#141414] hover:bg-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] sm:h-12 md:h-14 md:px-10 md:text-base lg:text-[17px]"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-[#1f1f1f]/55 bg-white/88 px-8 text-sm font-medium text-[#141414] shadow-[0_8px_24px_rgba(20,20,20,0.08)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#141414] hover:bg-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] dark:border-white/30 dark:bg-[#191c20]/75 dark:text-[#f2f0ee] dark:hover:border-white/60 dark:hover:bg-[#23272e] dark:focus-visible:outline-[#f2f0ee] sm:h-12 md:h-14 md:px-10 md:text-base lg:text-[17px]"
             >
-              View Lookbook
+              {t('viewLookbook')}
             </button>
           </div>
         </motion.div>

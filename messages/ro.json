@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "shop": "Magazin",
+    "lookbook": "Lookbook",
+    "ourStory": "Povestea noastră",
+    "cart": "Coș",
+    "primaryAria": "Navigare principală",
+    "mobileAria": "Navigare mobilă",
+    "openMenu": "Deschide meniul",
+    "closeMenu": "Închide meniul",
+    "openBag": "Deschide coșul",
+    "openBagCount": "Deschide coșul, {count} articole",
+    "language": "Limbă"
+  },
+  "theme": {
+    "label": "Temă",
+    "toggle": "Schimbă tema",
+    "light": "Luminoasă",
+    "dark": "Întunecată",
+    "system": "Sistem"
+  },
+  "hero": {
+    "srTitle": "Zephyrine — Couture pentru grădina de iarnă, cu flori care se legănă lin și rochie-capă din tul roz pudrat",
+    "sectionAria": "Hero Zephyrine Grădina de Iarnă",
+    "discover": "Descoperă",
+    "scroll": "Derulează",
+    "scrollAria": "Derulează pentru a descoperi povestea colecției",
+    "eyebrow": "Colecția de Iarnă",
+    "headline": "Couture de Grădină de Iarnă",
+    "description": "Catifea roz pudrat, tul de mătase plisat și organza galben-unt create să plutească delicat prin aerul liniștit al iernii.",
+    "exploreCollection": "Explorează colecția",
+    "viewLookbook": "Vezi lookbook-ul",
+    "fallbackAlt": "Scena hero Zephyrine din grădina de iarnă cu flori supradimensionate piersică-roz și o fetiță zâmbitoare în rochie-capă din tul roz pudrat cu fundă galben pal",
+    "mobileTagline": "Couture de Grădină de Iarnă"
+  },
+  "shop": {
+    "eyebrow": "Colecția de Iarnă",
+    "heading": "Ediția Grădina de Iarnă",
+    "intro": "Trei siluete de colecție prezentate în portretul de iarnă Zephyrine — croite din catifea roz pudrat, tul de mătase plisat și organza galben-unt.",
+    "addToCart": "Adaugă în coș",
+    "addedToCart": "Adăugat în coș",
+    "oneSize": "Mărime unică"
+  },
+  "products": {
+    "blush-cape-dress": {
+      "name": "Rochie-capă Floare de Iarnă",
+      "category": "Rochie emblematică",
+      "badge": "Piesă principală",
+      "summary": "Platcă din catifea roz pudrat, continuată cu tul plisat diafan și volan delicat la tiv."
+    },
+    "butter-silk-bow": {
+      "name": "Fundă din mătase galben-unt",
+      "category": "Panglică de accent",
+      "summary": "Panglică supradimensionată legată manual din organza galben-unt pal, ușor echilibrată pentru a curge lin."
+    },
+    "pearl-mary-janes": {
+      "name": "Pantofi Mary Jane cu perle",
+      "category": "Încălțăminte",
+      "badge": "Ediție limitată",
+      "summary": "Balerini moi din piele roz pudrat, decorați cu perle de apă dulce și talpă flexibilă."
+    }
+  },
+  "lookbook": {
+    "eyebrow": "Lookbook",
+    "heading": "Studii de mișcare lină",
+    "items": {
+      "petal-movement": {
+        "title": "Croite pentru mișcare",
+        "caption": "Fiecare mânecă-capă și fald de tul este croit amplu pe bie, astfel încât silueta să răspundă chiar și celei mai blânde adieri de iarnă."
+      },
+      "botanical-palette": {
+        "title": "Paletă botanică brumată",
+        "caption": "Ranunculus roz pudrat, mac piersiciu și mătase galben-unt se așază armonios lângă ceața mestecenilor și zăpada luminată."
+      }
+    }
+  },
+  "story": {
+    "eyebrow": "Povestea noastră",
+    "heading": "Create pentru uimire și aer liniștit",
+    "body": "Numit după vântul blând de apus, Zephyrine creează piese de familie pentru copii, care plutesc odată cu râsul. Fiecare platcă de catifea, fustă plisată și panglică de mătase este finisată în serii mici, menite să fie purtate, rotite și dăruite mai departe.",
+    "imageAlt": "Detaliu din grădina de iarnă a atelierului Zephyrine",
+    "stats": {
+      "layersValue": "3",
+      "layersLabel": "Straturi de tul",
+      "silkValue": "100%",
+      "silkLabel": "Organza de mătase",
+      "batchValue": "Mici",
+      "batchLabel": "Serii limitate"
+    }
+  },
+  "cart": {
+    "dialogAria": "Coș de cumpărături",
+    "title": "Coșul tău",
+    "closeAria": "Închide coșul",
+    "orderConfirmedTitle": "Comandă confirmată",
+    "orderConfirmedBody": "Vă mulțumim că ați ales Zephyrine. Piesele din grădina de iarnă sunt pregătite în hârtie fină și panglică roz pudrat.",
+    "continueExploring": "Continuă explorarea",
+    "emptyTitle": "Coșul tău este momentan gol.",
+    "emptyBody": "Descoperă rochia-capă Floare de Iarnă, funda din mătase și pantofii cu perle din ediția sezonului.",
+    "browseCollection": "Vezi colecția",
+    "sizeLabel": "Mărime {size}",
+    "decreaseQty": "Scade cantitatea pentru {name}",
+    "increaseQty": "Crește cantitatea pentru {name}",
+    "removeItem": "Elimină {name}",
+    "subtotal": "Subtotal estimat",
+    "shippingNote": "Ambalare cadou gratuită și livrare internațională peste $200.",
+    "completeOrder": "Finalizează comanda"
+  },
+  "footer": {
+    "newsletterLead": "Note de sezon când apar piese noi din grădina de iarnă.",
+    "emailPlaceholder": "Adresă de email",
+    "emailAria": "Adresă de email",
+    "join": "Abonează-te",
+    "subscribed": "Mulțumim — ești pe lista atelierului.",
+    "copyright": "© 2026 Zephyrine. Toate drepturile rezervate."
+  }
+}

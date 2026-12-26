@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
-  --font-didone: var(--font-italiana), "Italiana", Georgia, serif;
+  --font-didone: var(--font-italiana), var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
@@ -10,6 +12,12 @@ html {
   scroll-behavior: smooth;
   background-color: #f4f5f6;
   color: #1f1f1f;
+}
+
+html.dark {
+  background-color: #111315;
+  color: #f2f0ee;
+  color-scheme: dark;
 }
 
 body {
@@ -20,6 +28,33 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Smooth animated theme switch with a brief, deliberate delay */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 2000ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-delay: 200ms !important;
+}
+
+html.theme-transitioning [data-theme-icon] {
+  transition-property: transform, opacity !important;
+  transition-duration: 500ms !important;
+  transition-delay: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -35,4 +70,12 @@ body {
 ::-webkit-scrollbar-thumb {
   background: #c8cfd4;
   border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #171a1e;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #363c44;
 }

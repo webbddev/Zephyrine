@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 const HERO_CLEAN_SRC = '/assets/zephyrine/hero_clean.jpg';
 const IMG_W = 1600;
@@ -234,6 +235,7 @@ interface Snowflake {
 }
 
 export function ZephyrineHeroCanvas() {
+  const t = useTranslations('hero');
   const outerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const glCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -481,12 +483,12 @@ export function ZephyrineHeroCanvas() {
   return (
     <div
       ref={outerRef}
-      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#cfd4d8]"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#cfd4d8] dark:bg-[#111315]"
     >
       {fallbackActive ? (
         <img
           src={HERO_CLEAN_SRC}
-          alt="Zephyrine winter garden hero scene featuring oversized peach-pink flowers and a smiling girl in a blush tulle cape dress with a pale yellow bow"
+          alt={t('fallbackAlt')}
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center"
         />

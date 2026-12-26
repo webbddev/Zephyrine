@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "shop": "Shop",
+    "lookbook": "Lookbook",
+    "ourStory": "Our Story",
+    "cart": "Cart",
+    "primaryAria": "Primary navigation",
+    "mobileAria": "Mobile navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "openBag": "Open shopping bag",
+    "openBagCount": "Open shopping bag, {count} items",
+    "language": "Language"
+  },
+  "theme": {
+    "label": "Theme",
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "hero": {
+    "srTitle": "Zephyrine — Winter Garden Couture with gently swaying blossoms and blush tulle cape dress",
+    "sectionAria": "Zephyrine Winter Garden Hero",
+    "discover": "Discover",
+    "scroll": "Scroll",
+    "scrollAria": "Scroll to reveal hero story",
+    "eyebrow": "Winter Collection",
+    "headline": "Winter Garden Couture",
+    "description": "Blush velvet, pleated silk tulle, and pale butter organza crafted to drift softly through quiet winter air.",
+    "exploreCollection": "Explore Collection",
+    "viewLookbook": "View Lookbook",
+    "fallbackAlt": "Zephyrine winter garden hero scene featuring oversized peach-pink flowers and a smiling girl in a blush tulle cape dress with a pale yellow bow",
+    "mobileTagline": "Winter Garden Couture"
+  },
+  "shop": {
+    "eyebrow": "Winter Collection",
+    "heading": "The Winter Garden Edit",
+    "intro": "Three heirloom silhouettes featured in the Zephyrine winter portrait — cut in blush velvet, pleated silk tulle, and pale butter organza.",
+    "addToCart": "Add to Cart",
+    "addedToCart": "Added to Cart",
+    "oneSize": "One Size"
+  },
+  "products": {
+    "blush-cape-dress": {
+      "name": "Winter Blossom Cape Dress",
+      "category": "Signature Dress",
+      "badge": "Hero Piece",
+      "summary": "Crushed blush-pink velvet yoke draped into sheer pleated tulle with a whisper-soft ruffled hem."
+    },
+    "butter-silk-bow": {
+      "name": "Butter Silk Collar Bow",
+      "category": "Finishing Ribbon",
+      "summary": "Hand-tied oversized organza ribbon in pale butter yellow, softly weighted to trail and sway."
+    },
+    "pearl-mary-janes": {
+      "name": "Petal Pearl Mary Janes",
+      "category": "Footwear",
+      "badge": "Limited Run",
+      "summary": "Soft blush leather flats dotted with satin freshwater pearls and paired with a cushioned sole."
+    }
+  },
+  "lookbook": {
+    "eyebrow": "Lookbook",
+    "heading": "Studies in Soft Movement",
+    "items": {
+      "petal-movement": {
+        "title": "Cut for Motion",
+        "caption": "Every cape sleeve and gathered tulle pleat is cut on a generous bias so the silhouette responds to even the softest winter breeze."
+      },
+      "botanical-palette": {
+        "title": "Frosted Botanical Palette",
+        "caption": "Blush ranunculus, warm peach poppy, and pale butter silk soften against muted birch mist and sunlit snow."
+      }
+    }
+  },
+  "story": {
+    "eyebrow": "Our Story",
+    "heading": "Crafted for Wonder and Still Air",
+    "body": "Named after the gentle west wind, Zephyrine creates heirloom children’s pieces that drift with laughter rather than weight. Each velvet yoke, sheer pleated skirt, and butter-silk ribbon is finished in small batches designed to be worn, twirled in, and passed down.",
+    "imageAlt": "Zephyrine atelier winter garden detail",
+    "stats": {
+      "layersValue": "3",
+      "layersLabel": "Tulle Layers",
+      "silkValue": "100%",
+      "silkLabel": "Silk Organza",
+      "batchValue": "Small",
+      "batchLabel": "Batch Runs"
+    }
+  },
+  "cart": {
+    "dialogAria": "Shopping bag",
+    "title": "Your Bag",
+    "closeAria": "Close shopping bag",
+    "orderConfirmedTitle": "Order Confirmed",
+    "orderConfirmedBody": "Thank you for choosing Zephyrine. Your winter garden pieces are being prepared in tissue and blush ribbon.",
+    "continueExploring": "Continue Exploring",
+    "emptyTitle": "Your bag is currently empty.",
+    "emptyBody": "Explore the Winter Blossom Cape Dress, silk collar bow, and pearl flats from our seasonal edit.",
+    "browseCollection": "Browse Collection",
+    "sizeLabel": "Size {size}",
+    "decreaseQty": "Decrease quantity of {name}",
+    "increaseQty": "Increase quantity of {name}",
+    "removeItem": "Remove {name}",
+    "subtotal": "Estimated Subtotal",
+    "shippingNote": "Complimentary gift wrapping and worldwide shipping over $200.",
+    "completeOrder": "Complete Order"
+  },
+  "footer": {
+    "newsletterLead": "Seasonal notes when new winter garden pieces are released.",
+    "emailPlaceholder": "Email address",
+    "emailAria": "Email address",
+    "join": "Join",
+    "subscribed": "Thank you — you are on the atelier list.",
+    "copyright": "© 2026 Zephyrine. All rights reserved."
+  }
+}

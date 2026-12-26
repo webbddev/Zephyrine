@@ -4,10 +4,15 @@ import {
   Playfair_Display,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
-import './globals.css';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { routing, type Locale } from '@/i18n/routing';
+import { ThemeProvider } from '@/components/theme-provider';
+import '../globals.css';
 
 const playfair = Playfair_Display({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
   weight: ['400', '500', '600'],
   variable: '--font-playfair',
   display: 'swap',
@@ -21,7 +26,7 @@ const italiana = Italiana({
 });
 
 const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext', 'cyrillic-ext'],
   weight: ['300', '400', '500', '600'],
   variable: '--font-jakarta',
   display: 'swap',
@@ -45,21 +50,45 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
+
+  if (!routing.locales.includes(locale as Locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+  const messages = await getMessages();
+
   return (
     <html
-      lang="en"
+      lang={locale}
+      suppressHydrationWarning
       className={`${playfair.variable} ${italiana.variable} ${jakarta.variable} scroll-smooth`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#f4f5f6] text-[#1f1f1f] font-sans antialiased selection:bg-[#f2d0cb] selection:text-[#1f1f1f]"
+        className="bg-[#f4f5f6] text-[#1f1f1f] font-sans antialiased selection:bg-[#f2d0cb] selection:text-[#1f1f1f] dark:bg-[#111315] dark:text-[#f2f0ee] dark:selection:bg-[#5c3e3a] dark:selection:text-[#f7f5f3]"
       >
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+        >
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            {children}
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
