@@ -27,9 +27,9 @@ export function ZephyrineParallaxHero({
     offset: ['start start', 'end end'],
   });
 
-  // Track when the Stage 2 editorial buttons should receive pointer events
+  // Enable pointer events as soon as the editorial block becomes clearly readable
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const active = latest >= 0.56;
+    const active = latest >= 0.36;
     setRevealInteractive((prev) => (prev === active ? prev : active));
   });
 
@@ -37,30 +37,34 @@ export function ZephyrineParallaxHero({
   const sceneY = useTransform(scrollYProgress, [0, 1], ['0%', '-7%']);
   const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
 
-  // Layer 2 (Mid Massive Title): emerges softly as you scroll, drifts downward, and dissolves
-  const titleY = useTransform(scrollYProgress, [0.04, 0.56], ['-20px', '84px']);
+  // Layer 2 (Mid Massive Title): emerges softly, drifts downward, and clears out early
+  const titleY = useTransform(scrollYProgress, [0.02, 0.38], ['-18px', '72px']);
   const titleOpacity = useTransform(
     scrollYProgress,
-    [0, 0.08, 0.28, 0.52],
+    [0, 0.05, 0.20, 0.34],
     [0, 0.92, 0.95, 0]
   );
-  const titleScale = useTransform(scrollYProgress, [0.04, 0.54], [0.96, 1.04]);
+  const titleScale = useTransform(scrollYProgress, [0.02, 0.36], [0.96, 1.04]);
 
-  // Layer 3 (Front Frost Veil): pulls gently downward for opposite-direction depth parallax
+  // Layer 3 (Front Frost Veil): locks crisp contrast early for the settled editorial block
   const frostY = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
   const frostOpacity = useTransform(
     scrollYProgress,
-    [0, 0.35, 0.72, 1],
-    [0, 0.14, 0.62, 0.72]
+    [0, 0.24, 0.46, 1],
+    [0, 0.14, 0.64, 0.72]
   );
 
   // Initial chrome fades out smoothly once scrolling begins
-  const arrivalChromeOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
-  const arrivalChromeY = useTransform(scrollYProgress, [0, 0.18], [0, 14]);
+  const arrivalChromeOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
+  const arrivalChromeY = useTransform(scrollYProgress, [0, 0.12], [0, 14]);
 
-  // Stage 2 Editorial Reveal (after the massive title dissolves)
-  const revealOpacity = useTransform(scrollYProgress, [0.50, 0.76], [0, 1]);
-  const revealY = useTransform(scrollYProgress, [0.50, 0.76], [42, 0]);
+  // Stage 2 Editorial Reveal: enters briskly at 0.32–0.46 and holds steady at opacity 1 through unpin
+  const revealOpacity = useTransform(
+    scrollYProgress,
+    [0.32, 0.46, 1],
+    [0, 1, 1]
+  );
+  const revealY = useTransform(scrollYProgress, [0.32, 0.46, 1], [36, 0, 0]);
 
   if (prefersReduced) {
     return (
@@ -92,7 +96,7 @@ export function ZephyrineParallaxHero({
       ref={wrapperRef}
       data-hero-scroll=""
       aria-label="Zephyrine Winter Garden Hero"
-      className="relative h-[220svh] w-full bg-[#cfd4d8]"
+      className="relative h-[280svh] w-full bg-[#cfd4d8]"
     >
       <h1 className="sr-only">
         Zephyrine — Winter Garden Couture with gently swaying blossoms and blush tulle cape dress
@@ -162,30 +166,30 @@ export function ZephyrineParallaxHero({
             y: revealY,
             pointerEvents: revealInteractive ? 'auto' : 'none',
           }}
-          className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center will-change-transform"
+          className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.62)_0%,rgba(255,255,255,0.28)_44%,rgba(255,255,255,0)_74%)] px-6 text-center will-change-transform md:px-12"
         >
-          <p className="text-xs font-medium tracking-[0.12em] text-[#52575c]">
+          <p className="text-xs font-medium tracking-[0.2em] text-[#2f3337] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)] sm:text-sm md:text-base lg:text-lg">
             Winter Collection
           </p>
-          <h2 className="mt-3 max-w-2xl text-balance font-serif text-[clamp(2.35rem,5.4vw,4.5rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#1f1f1f]">
+          <h2 className="mt-3 max-w-4xl text-balance font-didone text-[clamp(2.65rem,7.4vw,6.9rem)] font-normal leading-[1.02] tracking-[0.03em] text-[#141414] drop-shadow-[0_4px_24px_rgba(255,255,255,0.85)] md:mt-4 lg:max-w-5xl">
             Winter Garden Couture
           </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-[#474c51] md:text-[15px]">
+          <p className="mt-5 max-w-xl text-balance text-[15px] font-normal leading-relaxed text-[#2b2f33] drop-shadow-[0_2px_12px_rgba(255,255,255,0.85)] sm:text-base md:mt-6 md:text-lg lg:max-w-2xl lg:text-[21px]">
             Blush velvet, pleated silk tulle, and pale butter organza crafted
             to drift softly through quiet winter air.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 md:mt-10 md:gap-4">
             <button
               type="button"
               onClick={() => onNavigate('#shop')}
-              className="inline-flex h-11 items-center justify-center rounded-full bg-[#1f1f1f] px-8 text-sm font-medium text-white transition-colors hover:bg-[#343638] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f]"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-[#141414] px-8 text-sm font-medium text-white shadow-[0_10px_30px_rgba(20,20,20,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2c2e30] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] sm:h-12 md:h-14 md:px-10 md:text-base lg:text-[17px]"
             >
               Explore Collection
             </button>
             <button
               type="button"
               onClick={() => onNavigate('#lookbook')}
-              className="inline-flex h-11 items-center justify-center rounded-full border border-[#1f1f1f]/35 bg-white/75 px-8 text-sm font-medium text-[#1f1f1f] backdrop-blur-md transition-colors hover:border-[#1f1f1f] hover:bg-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f1f1f]"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-[#1f1f1f]/55 bg-white/88 px-8 text-sm font-medium text-[#141414] shadow-[0_8px_24px_rgba(20,20,20,0.08)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#141414] hover:bg-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] sm:h-12 md:h-14 md:px-10 md:text-base lg:text-[17px]"
             >
               View Lookbook
             </button>

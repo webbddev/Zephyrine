@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-didone: var(--font-italiana), "Italiana", Georgia, serif;
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
